@@ -120,6 +120,23 @@ function Glyph({ glyph, c }: { glyph: AppGlyph; c: string }) {
           opacity=".75"
         />
       );
+    case "document":
+      return (
+        <g
+          fill="none"
+          stroke={c}
+          strokeWidth="28"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity=".85"
+        >
+          <path d="M220 820 H440 Q462 820 462 798 V492 L370 410 H220 Q196 410 196 434 V798 Q196 820 220 820 Z" />
+          <path d="M370 410 L370 492 L462 492" />
+          <path d="M240 582 H440" />
+          <path d="M240 634 H440" />
+          <path d="M240 686 H340" />
+        </g>
+      );
   }
 }
 

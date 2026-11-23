@@ -7,6 +7,7 @@ export const productSlugs = [
   "novakey",
   "nmtr",
   "novaproxy",
+  "novapdf",
   "cirrus",
 ] as const;
 export type ProductSlug = (typeof productSlugs)[number];
@@ -29,7 +30,8 @@ export type AppGlyph =
   | "diacritic"
   | "pulse"
   | "wire"
-  | "cloud";
+  | "cloud"
+  | "document";
 
 // Per-app hue from the Nova palette: icon tile, 300 (dark-theme accent),
 // 500 (icon glow), 700 (light-theme accent) and the three stops of the "N" gradient.
@@ -591,6 +593,44 @@ export const products: Product[] = [
     },
     downloads: [
       { label: "Download for Mac (Apple Silicon)", href: null, platform: "mac", arch: "arm64" },
+      { label: "Download for Windows", href: null, platform: "windows", arch: "x64" },
+    ],
+  },
+  {
+    slug: "novapdf",
+    repo: "novapdf",
+    name: "NovaPDF",
+    group: "everyday",
+    glyph: "document",
+    hue: {
+      tile: "#1F0C0C",
+      c300: "#FCA5A5",
+      c500: "#EF4444",
+      c700: "#B91C1C",
+      g0: "#FEE2E2",
+      g1: "#F87171",
+      g2: "#DC2626",
+    },
+    tagline: { lead: "PDFs, handled", accent: "natively." },
+    description:
+      "A native PDF application for Mac and Windows. Open, view and work with PDF documents without a browser or cloud.",
+    blurb: "PDF, native.",
+    short: "Open, view and work with PDFs natively on Mac and Windows.",
+    long: "NovaPDF is a native PDF application for Mac and Windows. It opens and works with PDF documents locally, without a browser or cloud connection.",
+    uses: [
+      { title: "Open any PDF", body: "View PDF documents with crisp rendering on Mac and Windows." },
+      { title: "Stay local", body: "No cloud, no browser. Your documents stay on your device." },
+    ],
+    platforms: ["mac", "windows"],
+    release: {
+      baseUrl: "https://pub-f471741c70ed433f917ba138adae64f5.r2.dev",
+      manifests: {
+        mac: "latest.yml",
+        windows: "latest.yml",
+      },
+    },
+    downloads: [
+      { label: "Download for Mac", href: null, platform: "mac" },
       { label: "Download for Windows", href: null, platform: "windows", arch: "x64" },
     ],
   },
