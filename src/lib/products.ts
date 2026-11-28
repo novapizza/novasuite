@@ -625,9 +625,9 @@ export const products: Product[] = [
         windows: "latest.yml",
       },
     },
-    // Windows install (Tauri NSIS) not checked yet, so no Windows id.
     launch: {
       mac: { bundleId: "dev.novaproxy.app" },
+      windows: { appId: "dev.novaproxy.app", productName: "NovaProxy" },
     },
     downloads: [
       { label: "Download for Mac (Apple Silicon)", href: null, platform: "mac", arch: "arm64" },
@@ -667,9 +667,9 @@ export const products: Product[] = [
         windows: "latest.yml",
       },
     },
-    // Windows install (Tauri NSIS) not checked yet, so no Windows id.
     launch: {
       mac: { bundleId: "io.novapdf.app" },
+      windows: { appId: "io.novapdf.app", productName: "NovaPDF" },
     },
     downloads: [
       { label: "Download for Mac", href: null, platform: "mac" },
