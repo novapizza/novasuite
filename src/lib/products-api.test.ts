@@ -98,8 +98,14 @@ describe("productsResponse", () => {
         mac: { bundleId: "com.nmtr.app" },
         windows: { appId: "com.nmtr.app", productName: "nmtr" },
       },
-      novaproxy: { mac: { bundleId: "dev.novaproxy.app" } },
-      novapdf: { mac: { bundleId: "io.novapdf.app" } },
+      novaproxy: {
+        mac: { bundleId: "dev.novaproxy.app" },
+        windows: { appId: "dev.novaproxy.app", productName: "NovaProxy" },
+      },
+      novapdf: {
+        mac: { bundleId: "io.novapdf.app" },
+        windows: { appId: "io.novapdf.app", productName: "NovaPDF" },
+      },
       cirrus: null,
     });
   });
