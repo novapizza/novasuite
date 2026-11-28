@@ -89,6 +89,14 @@ export type Product = {
     // anything else → yaml). Only set it when the extension lies.
     format?: ManifestFormat;
   };
+  // OS identifiers the launcher uses to find and open an installed copy, read from
+  // each app's own build config. Never a resolved install path: the launcher works
+  // that out per machine. Leave out any platform whose id is not known.
+  launch?: {
+    mac?: { bundleId: string };
+    windows?: { appId: string; productName: string; exe?: string };
+    linux?: { desktopId?: string; exe?: string };
+  };
 };
 
 const novapadScenes = [
@@ -252,6 +260,10 @@ export const products: Product[] = [
         linux: "latest-linux.yml",
       },
     },
+    launch: {
+      mac: { bundleId: "com.novapad.app" },
+      windows: { appId: "com.novapad.app", productName: "NovaPad" },
+    },
     downloads: [
       { label: "Download for Mac", href: null, platform: "mac" },
       { label: "Download for Windows", href: null, platform: "windows" },
@@ -325,6 +337,10 @@ export const products: Product[] = [
         windows: "latest.yml",
       },
     },
+    launch: {
+      mac: { bundleId: "com.lumia.app" },
+      windows: { appId: "com.lumia.app", productName: "Lumia" },
+    },
     downloads: [
       { label: "Download for Mac (Apple Silicon)", href: null, platform: "mac", arch: "arm64" },
       { label: "Download for Mac (Intel)", href: null, platform: "mac", arch: "x64" },
@@ -372,6 +388,9 @@ export const products: Product[] = [
         mac: "latest-mac.yml",
       },
     },
+    launch: {
+      mac: { bundleId: "com.novafinder.app" },
+    },
     downloads: [
       { label: "Download for Mac (Apple Silicon)", href: null, platform: "mac", arch: "arm64" },
     ],
@@ -409,6 +428,10 @@ export const products: Product[] = [
         mac: "latest-mac.yml",
         windows: "latest.yml",
       },
+    },
+    launch: {
+      mac: { bundleId: "com.novagitx.app" },
+      windows: { appId: "com.novagitx.app", productName: "NovaGitX" },
     },
     downloads: [
       { label: "Download for Mac (Apple Silicon)", href: null, platform: "mac", arch: "arm64" },
@@ -456,6 +479,9 @@ export const products: Product[] = [
       },
       format: "appcast",
     },
+    launch: {
+      mac: { bundleId: "io.haunc.NovaClipboard" },
+    },
     downloads: [
       { label: "Download for Mac (Apple Silicon)", href: null, platform: "mac", arch: "arm64" },
     ],
@@ -496,6 +522,10 @@ export const products: Product[] = [
         mac: "latest/appcast.xml",
         windows: "latest/latest.json",
       },
+    },
+    // Windows id not known yet: the novakey repo only has the macOS input-method build.
+    launch: {
+      mac: { bundleId: "com.novakey.inputmethod" },
     },
     downloads: [
       { label: "Download for Mac", href: null, platform: "mac" },
@@ -541,6 +571,10 @@ export const products: Product[] = [
         mac: "latest-mac.yml",
         windows: "latest.yml",
       },
+    },
+    launch: {
+      mac: { bundleId: "com.nmtr.app" },
+      windows: { appId: "com.nmtr.app", productName: "nmtr" },
     },
     downloads: [
       { label: "Download for Mac (Apple Silicon)", href: null, platform: "mac", arch: "arm64" },
@@ -591,6 +625,10 @@ export const products: Product[] = [
         windows: "latest.yml",
       },
     },
+    // Windows install (Tauri NSIS) not checked yet, so no Windows id.
+    launch: {
+      mac: { bundleId: "dev.novaproxy.app" },
+    },
     downloads: [
       { label: "Download for Mac (Apple Silicon)", href: null, platform: "mac", arch: "arm64" },
       { label: "Download for Windows", href: null, platform: "windows", arch: "x64" },
@@ -628,6 +666,10 @@ export const products: Product[] = [
         mac: "latest.yml",
         windows: "latest.yml",
       },
+    },
+    // Windows install (Tauri NSIS) not checked yet, so no Windows id.
+    launch: {
+      mac: { bundleId: "io.novapdf.app" },
     },
     downloads: [
       { label: "Download for Mac", href: null, platform: "mac" },
