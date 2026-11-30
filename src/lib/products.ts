@@ -94,7 +94,8 @@ export type Product = {
   // that out per machine. Leave out any platform whose id is not known.
   launch?: {
     mac?: { bundleId: string };
-    windows?: { appId: string; productName: string; exe?: string };
+    // appId is left out for a portable exe that has none; exe then names its process.
+    windows?: { appId?: string; productName: string; exe?: string };
     linux?: { desktopId?: string; exe?: string };
   };
 };
@@ -523,9 +524,11 @@ export const products: Product[] = [
         windows: "latest/latest.json",
       },
     },
-    // Windows id not known yet: the novakey repo only has the macOS input-method build.
+    // Windows ships a portable NovaKey.exe (novakey release.yml) with no app id;
+    // productName is its ProductName resource (crossplatform/windows/build.rs).
     launch: {
       mac: { bundleId: "com.novakey.inputmethod" },
+      windows: { productName: "NovaKey", exe: "NovaKey.exe" },
     },
     downloads: [
       { label: "Download for Mac", href: null, platform: "mac" },
