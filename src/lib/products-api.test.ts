@@ -41,6 +41,14 @@ describe("productsResponse", () => {
     });
   });
 
+  // NOV-047: the product formerly shown as NovaPDF is now NovaQuire. Its slug
+  // stays "novapdf" so launcher catalogs and site URLs keyed by slug keep working.
+  it("names the novapdf product NovaQuire", async () => {
+    const body = await productsResponse().json();
+    const entry = body.products.find((p: { slug: string }) => p.slug === "novapdf");
+    expect(entry?.name).toBe("NovaQuire");
+  });
+
   it("sends only the launcher fields, not page copy or download labels", async () => {
     const body = await productsResponse().json();
     for (const p of body.products) {
