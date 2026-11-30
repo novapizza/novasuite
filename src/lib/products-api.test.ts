@@ -101,7 +101,12 @@ describe("productsResponse", () => {
         windows: { appId: "com.novagitx.app", productName: "NovaGitX" },
       },
       novaclipboard: { mac: { bundleId: "io.haunc.NovaClipboard" } },
-      novakey: { mac: { bundleId: "com.novakey.inputmethod" } },
+      // NovaKey for Windows is a portable exe with no app id: the launcher finds it
+      // by its exe (process) name instead.
+      novakey: {
+        mac: { bundleId: "com.novakey.inputmethod" },
+        windows: { productName: "NovaKey", exe: "NovaKey.exe" },
+      },
       nmtr: {
         mac: { bundleId: "com.nmtr.app" },
         windows: { appId: "com.nmtr.app", productName: "nmtr" },
