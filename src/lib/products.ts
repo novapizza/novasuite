@@ -625,9 +625,9 @@ export const products: Product[] = [
         windows: "latest.yml",
       },
     },
-    // Windows install (Tauri NSIS) not checked yet, so no Windows id.
     launch: {
       mac: { bundleId: "dev.novaproxy.app" },
+      windows: { appId: "dev.novaproxy.app", productName: "NovaProxy" },
     },
     downloads: [
       { label: "Download for Mac (Apple Silicon)", href: null, platform: "mac", arch: "arm64" },
@@ -637,7 +637,7 @@ export const products: Product[] = [
   {
     slug: "novapdf",
     repo: "novapdf",
-    name: "NovaPDF",
+    name: "NovaQuire",
     group: "everyday",
     glyph: "document",
     hue: {
@@ -654,7 +654,7 @@ export const products: Product[] = [
       "A native PDF application for Mac and Windows. Open, view and work with PDF documents without a browser or cloud.",
     blurb: "PDF, native.",
     short: "Open, view and work with PDFs natively on Mac and Windows.",
-    long: "NovaPDF is a native PDF application for Mac and Windows. It opens and works with PDF documents locally, without a browser or cloud connection.",
+    long: "NovaQuire is a native PDF application for Mac and Windows. It opens and works with PDF documents locally, without a browser or cloud connection.",
     uses: [
       { title: "Open any PDF", body: "View PDF documents with crisp rendering on Mac and Windows." },
       { title: "Stay local", body: "No cloud, no browser. Your documents stay on your device." },
@@ -667,9 +667,11 @@ export const products: Product[] = [
         windows: "latest.yml",
       },
     },
-    // Windows install (Tauri NSIS) not checked yet, so no Windows id.
     launch: {
+      // Ids and productName come from the app's own build config
+      // (tauri.conf.json), which still builds as NovaPDF.
       mac: { bundleId: "io.novapdf.app" },
+      windows: { appId: "io.novapdf.app", productName: "NovaPDF" },
     },
     downloads: [
       { label: "Download for Mac", href: null, platform: "mac" },
