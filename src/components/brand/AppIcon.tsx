@@ -137,6 +137,15 @@ function Glyph({ glyph, c }: { glyph: AppGlyph; c: string }) {
           <path d="M240 686 H340" />
         </g>
       );
+    case "grid":
+      return (
+        <g fill="none" stroke={c} strokeWidth="22" opacity=".85">
+          <rect x="210" y="618" width="80" height="80" rx="16" />
+          <rect x="310" y="618" width="80" height="80" rx="16" />
+          <rect x="210" y="716" width="80" height="80" rx="16" />
+          <rect x="310" y="716" width="80" height="80" rx="16" />
+        </g>
+      );
   }
 }
 

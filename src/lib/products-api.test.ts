@@ -119,6 +119,7 @@ describe("productsResponse", () => {
         mac: { bundleId: "io.novapdf.app" },
         windows: { appId: "io.novapdf.app", productName: "NovaPDF" },
       },
+      novalauncher: null,
       cirrus: null,
     });
   });

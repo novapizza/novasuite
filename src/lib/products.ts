@@ -8,6 +8,7 @@ export const productSlugs = [
   "nmtr",
   "novaproxy",
   "novapdf",
+  "novalauncher",
   "cirrus",
 ] as const;
 export type ProductSlug = (typeof productSlugs)[number];
@@ -31,7 +32,8 @@ export type AppGlyph =
   | "pulse"
   | "wire"
   | "cloud"
-  | "document";
+  | "document"
+  | "grid";
 
 // Per-app hue from the Nova palette: icon tile, 300 (dark-theme accent),
 // 500 (icon glow), 700 (light-theme accent) and the three stops of the "N" gradient.
@@ -678,6 +680,52 @@ export const products: Product[] = [
     },
     downloads: [
       { label: "Download for Mac", href: null, platform: "mac" },
+      { label: "Download for Windows", href: null, platform: "windows", arch: "x64" },
+    ],
+  },
+  {
+    slug: "novalauncher",
+    repo: "nova-launcher",
+    name: "Nova Launcher",
+    group: "everyday",
+    glyph: "grid",
+    hue: {
+      tile: "#16122B",
+      c300: "#C4B5FD",
+      c500: "#7C3AED",
+      c700: "#5B21B6",
+      g0: "#EDE9FE",
+      g1: "#A78BFA",
+      g2: "#7C3AED",
+    },
+    tagline: { lead: "All your Nova apps,", accent: "one place." },
+    description:
+      "A native launcher for the Nova Suite. Quick-launch any Nova app, see release notes, and manage updates — all from one window.",
+    blurb: "The launcher.",
+    short: "Quick-launch, update and manage every Nova app.",
+    long: "Nova Launcher is the home for the Nova Suite. Launch any Nova app, check for updates, and read release notes from a single window on Mac and Windows.",
+    uses: [
+      { title: "Quick launch", body: "Open any Nova app from one place." },
+      { title: "Manage updates", body: "See what's new and update apps from the launcher." },
+      { title: "Light and native", body: "Stays in the system tray, out of the way." },
+    ],
+    platforms: ["mac", "windows"],
+    release: {
+      baseUrl: "https://pub-58c9f32e8e404e4b9b3537db69558963.r2.dev",
+      manifests: {
+        mac: "latest.json",
+        windows: "latest.json",
+      },
+      format: "json",
+    },
+    downloads: [
+      // latest.json lists only the updater .app.tar.gz for Mac; the DMG is uploaded
+      // beside it but not in the manifest, so its versioned name is pinned here.
+      {
+        label: "Download for Mac",
+        href: "https://pub-58c9f32e8e404e4b9b3537db69558963.r2.dev/NovaLauncher_0.1.0_universal.dmg",
+        platform: "mac",
+      },
       { label: "Download for Windows", href: null, platform: "windows", arch: "x64" },
     ],
   },
